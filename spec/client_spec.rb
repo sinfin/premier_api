@@ -33,7 +33,7 @@ RSpec.describe PremierApi::Client do
 
       expect(response).to be_a(PremierApi::Response)
       expect(response).to be_success
-      expect(response.data.first["KOD_DPH"]).to eq("15")
+      expect(response.data.first["kod_dph"]).to eq("15")
     end
 
     it "returns an error Response when Premier returns ERR" do

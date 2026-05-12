@@ -42,7 +42,7 @@ client.ping # => true
 # Generic command
 response = client.execute("SAZBY_DPH")
 response.success?  # => true
-response.data      # => [{"KOD_DPH" => "01", "TEXT" => "...", ...}]
+response.data      # => [{"kod_dph" => "01", "text" => "...", ...}]
 
 # With automatic raise on error
 response = client.execute!("PARTNERI", parameters: { part_typ: "OD" })
@@ -69,7 +69,7 @@ response = client.partners.create(
   "MESTO"     => "Praha",
   "E_MAIL"    => "info@firma.cz"
 )
-partner_id = response.first["ID"]
+partner_id = response.first["id"]
 
 # Update a partner
 client.partners.update(partner_id, "E_MAIL" => "new@firma.cz")
@@ -121,8 +121,8 @@ response = client.invoices_out.create(
   ]
 )
 
-invoice_number = response.first["CISLO"]
-invoice_id     = response.first["ID"]
+invoice_number = response.first["cislo_fa"]
+invoice_id     = response.first["id_fa"]
 
 # Allow duplicate variable symbol
 client.invoices_out.create(data, parameters: { variabl_force: 1 })

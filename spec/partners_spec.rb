@@ -20,7 +20,7 @@ RSpec.describe PremierApi::Commands::Partners do
       response = client.partners.list(part_ico: "12345678")
 
       expect(response).to be_success
-      expect(response.first["ICO"]).to eq("12345678")
+      expect(response.first["ico"]).to eq("12345678")
       expect(WebMock).to(have_requested(:post, "https://premier.test:5000/api/comm")
         .with do |req|
           body = JSON.parse(req.body)
@@ -36,7 +36,8 @@ RSpec.describe PremierApi::Commands::Partners do
                      "Result" => "OK",
                      "CommandIn" => "PARTNERI_ADD",
                      "Data" => [{
-                       "ID" => "NEW-GUID-1234",
+                       "Id" => "NEW-GUID-1234",
+                       "Inter" => 34_094,
                        "NAZEV" => "Nová Firma"
                      }]
                    })
@@ -49,7 +50,8 @@ RSpec.describe PremierApi::Commands::Partners do
       )
 
       expect(response).to be_success
-      expect(response.first["ID"]).to eq("NEW-GUID-1234")
+      expect(response.first["id"]).to eq("NEW-GUID-1234")
+      expect(response.first["inter"]).to eq(34_094)
     end
 
     it "raises DuplicatePartnerError on error 3006" do
@@ -76,7 +78,7 @@ RSpec.describe PremierApi::Commands::Partners do
       response = client.partners.counts("PART-GUID")
 
       expect(response).to be_success
-      expect(response.first["FA_OUT"]).to eq(5)
+      expect(response.first["fa_out"]).to eq(5)
     end
   end
 end

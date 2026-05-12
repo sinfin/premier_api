@@ -16,7 +16,7 @@ module PremierApi
       @raw     = parsed_json
       @result  = parsed_json["Result"] || parsed_json["result"]
       @command = parsed_json["CommandIn"] || parsed_json["commandin"]
-      @data    = parsed_json["Data"] || parsed_json["data"]
+      @data    = normalize_data(parsed_json["Data"] || parsed_json["data"])
       @errors  = parsed_json["Error"] || parsed_json["error"]
       @warning = parsed_json["Warning"] || parsed_json["warning"]
     end
@@ -62,6 +62,27 @@ module PremierApi
     # Convenience: first record from Data array
     def first
       data.is_a?(Array) ? data.first : data
+    end
+
+    private
+
+    def normalize_data(value)
+      case value
+      when Array
+        value.map { |item| normalize_data(item) }
+      when Hash
+        value.transform_keys { |key| normalize_key(key) }
+             .transform_values { |item| normalize_data(item) }
+      else
+        value
+      end
+    end
+
+    def normalize_key(key)
+      key.to_s
+         .gsub(/([a-z\d])([A-Z])/, '\1_\2')
+         .tr("-", "_")
+         .downcase
     end
   end
 end

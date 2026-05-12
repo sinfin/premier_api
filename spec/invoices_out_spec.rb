@@ -30,11 +30,11 @@ RSpec.describe PremierApi::Commands::InvoicesOut do
       stub_premier(response_body: {
                      "Result" => "OK",
                      "CommandIn" => "FA_OUT_ADD",
-                     "Data" => [{
-                       "ID" => "NEW-FA-GUID",
-                       "CISLO" => 2_025_001,
-                       "INTER" => 555
-                     }]
+                     "Data" => {
+                       "id_fa" => "NEW-FA-GUID",
+                       "cislo_fa" => 2_025_001.0,
+                       "inter_fa" => 555
+                     }
                    })
 
       response = client.invoices_out.create({
@@ -58,7 +58,8 @@ RSpec.describe PremierApi::Commands::InvoicesOut do
                                             })
 
       expect(response).to be_success
-      expect(response.first["CISLO"]).to eq(2_025_001)
+      expect(response.first["id_fa"]).to eq("NEW-FA-GUID")
+      expect(response.first["cislo_fa"]).to eq(2_025_001.0)
 
       expect(WebMock).to(have_requested(:post, "https://premier.test:5000/api/comm")
         .with do |req|
